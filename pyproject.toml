@@ -1,0 +1,72 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sahar-ledger"
+version = "1.5.0"
+description = "Private, local-first personal finance planning and deterministic money analytics"
+readme = "README.md"
+requires-python = ">=3.12"
+license = {text = "MIT"}
+dependencies = [
+  "fastapi>=0.115,<1",
+  "starlette>=0.47,<0.49",
+  "anyio>=4.6,<4.10",
+  "sqlalchemy>=2.0.36,<3",
+  "pydantic>=2.10,<3",
+  "pydantic-settings>=2.7,<3",
+  "alembic>=1.14,<2",
+  "cryptography>=44,<47",
+  "pillow>=11,<13",
+  "pypdf>=5,<7",
+  "pypdfium2>=4.30,<5",
+  "openpyxl>=3.1,<4",
+  "xlrd>=2.0,<3",
+  "rapidocr>=3.4,<4",
+  "onnxruntime>=1.20,<2",
+  "python-multipart>=0.0.20,<1",
+  "uvicorn>=0.34,<1",
+  "pywebview>=5.4,<7",
+  "tzdata>=2025.2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "black>=24.10,<26",
+  "httpx>=0.28,<1",
+  "pytest>=8.3,<9",
+  "pytest-cov>=6,<8",
+  "ruff>=0.9,<1",
+]
+release = ["pyinstaller>=6.11,<7"]
+
+[project.scripts]
+qma-seed = "qma_moneyguard.seed:main"
+qma-backup = "qma_moneyguard.backup_cli:main"
+sahar-ledger = "qma_moneyguard.launcher:main"
+qma-moneyguard = "qma_moneyguard.launcher:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/qma_moneyguard"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/qma_moneyguard/api.py" = ["B008"] # FastAPI dependency injection convention
+"src/qma_moneyguard/business.py" = ["B008"] # FastAPI dependency injection convention
+
+[tool.black]
+target-version = ["py312"]
+line-length = 100
+
+
